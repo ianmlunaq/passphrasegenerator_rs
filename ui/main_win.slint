@@ -1,0 +1,114 @@
+import {VerticalBox, HorizontalBox, ProgressIndicator, ListView, CheckBox, ComboBox, Button, LineEdit, StandardButton, StandardListView, Palette, ScrollView } from "std-widgets.slint";
+
+export component IanWin inherits Window {
+    width: 600px;
+    height: 300px;
+    title: "Passphrase Generator";
+
+    callback generate_passphrase();
+
+    VerticalBox {
+        alignment: center;
+        padding: 20px;
+
+        strength_meter := HorizontalBox {
+            visible: true;
+            Text {
+                text: "Passphrase Strength Meter";
+                font-weight: 800;
+                font-size: 15px;
+            }
+
+            ProgressIndicator {
+                indeterminate: true;
+            }
+        }
+
+        words := HorizontalBox {
+            alignment: center;
+
+            StandardListView {
+                width: 100px;
+                
+                model: [{ text: "Hola" }, { text: "Hello" }, {text: "Hallo"}];
+            }
+            
+            Text {
+                vertical-alignment: center;
+                horizontal-alignment: center;
+                text: "-";
+                font-size: 30px;
+            }
+
+            StandardListView {
+                width: 100px;
+                model: [{ text: "Hola" }, { text: "Hello" }, {text: "Hallo"}];
+            }
+            
+            Text {
+                vertical-alignment: center;
+                horizontal-alignment: center;
+                text: "-";
+                font-size: 30px;
+            }
+            
+            StandardListView {
+                width: 100px;
+                model: [{ text: "Hola" }, { text: "Hello" }, {text: "Hallo"}];
+            }
+        }
+
+        options := HorizontalBox {
+            alignment: center;
+
+            HorizontalBox {
+                CheckBox {}
+                Text {
+                    text: "Capitals";
+                    vertical-alignment: TextVerticalAlignment.center;
+                }
+            }
+
+            HorizontalBox {
+                CheckBox {}
+                Text {
+                    text: "Number";
+                    vertical-alignment: TextVerticalAlignment.center;
+                }
+            }
+
+            HorizontalBox {
+                Text {
+                    text: "Separator";
+                    vertical-alignment: TextVerticalAlignment.center;
+                }
+                ComboBox {
+                    width: 60px;
+                    model: ["-", "_", "+", "=", ".", "&", "!", "*"];
+                }
+            }
+        }
+
+        results := HorizontalBox {
+            alignment: center;
+
+            randomize_button := Button {
+                text: "R";
+                clicked => {
+                    passphrase.text = "hi";
+                }
+            }
+
+            passphrase := LineEdit {
+                horizontal-alignment: center;
+                enabled: false;
+                text: "Select some words!";
+                //read-only: true;
+            }
+
+            help_button := Button {
+                text: "?";
+            }
+        }
+    }
+}
